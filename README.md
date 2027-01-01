@@ -1,37 +1,40 @@
-# Day 1 - Introduction to Machine Learning
+# Day 1: What Is Machine Learning
 
-## What is Machine Learning?
-Machine Learning is a way for computers to learn patterns from data instead of following only fixed rules written by a programmer. We give the model examples, it finds a pattern, and then it uses that pattern to make predictions on new data.
+Part of my 100 Days of Machine Learning learning journal. These are my own
+study notes and practice code for this day, written in my own words.
 
-For example, if we show a model many houses with their size and price, it can learn how price changes with size and predict the price of a new house.
+## What this topic is about
 
-## Key Concepts
-- **Data**: The examples we learn from, such as rows in a table.
-- **Features (X)**: The input columns, such as house size and number of rooms.
-- **Target (y)**: The output we want to predict, such as house price.
-- **Model**: The pattern learned from the data.
-- **Training**: The process of learning the pattern from examples.
-- **Prediction**: Using the trained model on new, unseen data.
-- **Supervised learning**: Learning from labelled data, where the correct answer is known.
-- **Unsupervised learning**: Finding hidden groups or patterns in unlabelled data.
+Today is about how machines learn patterns from data instead of following only fixed rules. The goal is to understand the idea well enough to
+explain it simply, use it in code, and know where it fits in a real machine
+learning project. Small, correct examples matter more than memorised
+definitions, so the practice file builds the core idea step by step on
+synthetic data and prints the result.
 
-## Small Example
-Suppose house prices follow this simple pattern:
+## Key concepts
 
-`price = 50 + 2 x size`
+- Data, features, and labels
+- Training versus inference
+- Generalisation to unseen data
+- Why evaluation must use held-out data
+- How what is machine learning connects to the days before and after it in this journal
 
-For a house of size 100, the predicted price is `50 + 2 x 100 = 250`.
-A machine learning model learns numbers like 50 and 2 from data by itself.
+## Worked example
 
-## Practice File
-The `practice.py` file in this repository trains a simple linear regression model on house-size data and predicts the price of a new house. Run it with:
+Example: predicting house prices from area and rooms is supervised regression, because every training house already has a known price label.
+
+## Practice file
+
+`practice.py` contains an original, runnable Python demo for this topic.
+It creates small synthetic data, applies the main idea of what is machine learning,
+and prints the output so the result can be checked by running:
 
 ```bash
 python practice.py
 ```
 
-## Source Credit
-I am learning with the help of the material in my fork:
-https://github.com/Pururajchauhan/100-days-of-machine-learning
+## Source credit
 
-The original course material belongs to its original author. The notes and code in this repository are written for my own learning practice.
+Learning reference (my fork): https://github.com/Pururajchauhan/100-days-of-machine-learning
+The original course material belongs to its original author. The notes and
+code in this repository are my own original practice, not copied material.
