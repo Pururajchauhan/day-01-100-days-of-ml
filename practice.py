@@ -1,33 +1,25 @@
 """
-Day 1 - Introduction to Machine Learning
-Author: Pururaj Chauhan
-
-This program trains a simple linear regression model that learns
-how house price depends on house size, then predicts a new price.
+Day 1: What Is Machine Learning
+100 Days of Machine Learning - original practice code by Pururaj Chauhan.
+Reference fork: https://github.com/Pururajchauhan/100-days-of-machine-learning
+(original course material belongs to its original author; this code is my own)
 """
 
-import numpy as np
-from sklearn.linear_model import LinearRegression
+# Tiny rule-based vs learned-threshold comparison on synthetic study data.
+hours = [1, 2, 3, 4, 5, 6, 7, 8]
+passed = [0, 0, 0, 1, 1, 1, 1, 1]  # 1 = passed the test
 
+# A fixed rule a human might write:
+rule = lambda h: 1 if h >= 6 else 0
 
-def main():
-    # Training data: house size (square feet) and price (thousand rupees)
-    sizes = np.array([[500], [700], [900], [1100], [1300], [1500]])
-    prices = np.array([2500, 3400, 4300, 5200, 6100, 7000])
+# A threshold "learned" from data: try every split, keep the most accurate.
+best_t, best_acc = None, -1
+for t in range(0, 10):
+    acc = sum((1 if h >= t else 0) == p for h, p in zip(hours, passed)) / len(hours)
+    if acc > best_acc:
+        best_t, best_acc = t, acc
 
-    # Create and train the model
-    model = LinearRegression()
-    model.fit(sizes, prices)
-
-    print("Day 1 - Introduction to Machine Learning")
-    print("Learned slope:", round(model.coef_[0], 4))
-    print("Learned intercept:", round(model.intercept_, 4))
-
-    # Predict the price of a new house of 1000 square feet
-    new_size = np.array([[1000]])
-    predicted_price = model.predict(new_size)[0]
-    print("Predicted price for 1000 sq ft house:", round(predicted_price, 2), "thousand rupees")
-
-
-if __name__ == "__main__":
-    main()
+print("Topic: What Is Machine Learning")
+print("Fixed rule accuracy :", sum(rule(h) == p for h, p in zip(hours, passed)) / len(hours))
+print("Learned threshold   :", best_t, "hours, accuracy:", best_acc)
+print("Lesson: the learned rule fits the data better than the guessed rule.")
