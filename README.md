@@ -1,24 +1,37 @@
-# Day 1 — 100 Days of Machine Learning
+# Day 1 - Introduction to Machine Learning
 
-**Status:** In progress — notes to be added by Pururaj.
+## What is Machine Learning?
+Machine Learning is a way for computers to learn patterns from data instead of following only fixed rules written by a programmer. We give the model examples, it finds a pattern, and then it uses that pattern to make predictions on new data.
 
-This repository is part of my personal 100 Days of Machine Learning learning journal. It is a place for my own notes and practice for this day. It does not claim that the day's work is already completed.
+For example, if we show a model many houses with their size and price, it can learn how price changes with size and predict the price of a new house.
 
-## Topic
+## Key Concepts
+- **Data**: The examples we learn from, such as rows in a table.
+- **Features (X)**: The input columns, such as house size and number of rooms.
+- **Target (y)**: The output we want to predict, such as house price.
+- **Model**: The pattern learned from the data.
+- **Training**: The process of learning the pattern from examples.
+- **Prediction**: Using the trained model on new, unseen data.
+- **Supervised learning**: Learning from labelled data, where the correct answer is known.
+- **Unsupervised learning**: Finding hidden groups or patterns in unlabelled data.
 
-_To be added by Pururaj._
+## Small Example
+Suppose house prices follow this simple pattern:
 
-## What I learned
+`price = 50 + 2 x size`
 
-_To be added by Pururaj._
+For a house of size 100, the predicted price is `50 + 2 x 100 = 250`.
+A machine learning model learns numbers like 50 and 2 from data by itself.
 
-## Practice
+## Practice File
+The `practice.py` file in this repository trains a simple linear regression model on house-size data and predicts the price of a new house. Run it with:
 
-_To be added by Pururaj. My own practice code and notes for this day will go here._
+```bash
+python practice.py
+```
 
-## Source credit
-
+## Source Credit
 I am learning with the help of the material in my fork:
 https://github.com/Pururajchauhan/100-days-of-machine-learning
 
-The original course material belongs to its original author. This repository contains only my own learning notes and practice, not copied course code or notebooks.
+The original course material belongs to its original author. The notes and code in this repository are written for my own learning practice.
